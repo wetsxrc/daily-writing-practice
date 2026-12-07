@@ -477,17 +477,21 @@ if page == "✍️ Daily Practice":
 
     col1, col2 = st.columns([1, 1])
     with col1:
-        st.button(
+        if st.button(
             "🔄 New Topic (Keep for later)",
-            on_click=handle_new_topic,
+            key="btn_new_topic",
             use_container_width=True,
-        )
+        ):
+            handle_new_topic()
+            st.rerun()
     with col2:
-        st.button(
+        if st.button(
             "❌ Not Interested (Skip topic)",
-            on_click=handle_skip_topic,
+            key="btn_skip_topic",
             use_container_width=True,
-        )
+        ):
+            handle_skip_topic()
+            st.rerun()
 
     st.markdown("---")
 
